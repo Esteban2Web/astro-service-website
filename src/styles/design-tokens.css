@@ -1,0 +1,381 @@
+/**
+ * DESIGN TOKENS - Local Business Template
+ *
+ * Distinctive design system with:
+ * - Bold typography using Space Grotesk and DM Sans
+ * - 3 cohesive color palettes for different business types
+ * - Extreme weight contrasts and size jumps
+ * - CSS variables for easy customization
+ */
+
+/* ===== TYPOGRAPHY ===== */
+
+/* Import fonts from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,200;1,9..40,400&display=swap');
+
+:root {
+  /* Font families */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+
+  /* Extreme typographic scale with 3x+ jumps */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.25rem;      /* 20px */
+  --text-xl: 1.5rem;       /* 24px */
+  --text-2xl: 2rem;        /* 32px */
+  --text-3xl: 2.5rem;      /* 40px */
+  --text-4xl: 3.5rem;      /* 56px */
+  --text-5xl: 4.5rem;      /* 72px */
+  --text-6xl: 6rem;        /* 96px */
+  --text-7xl: 8rem;        /* 128px */
+
+  /* Extreme weight contrasts */
+  --weight-thin: 200;
+  --weight-light: 300;
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-black: 800;
+
+  /* Spacing scale */
+  --space-2xs: 0.25rem;    /* 4px */
+  --space-xs: 0.5rem;      /* 8px */
+  --space-sm: 0.75rem;     /* 12px */
+  --space-md: 1rem;        /* 16px */
+  --space-lg: 1.5rem;      /* 24px */
+  --space-xl: 2rem;        /* 32px */
+  --space-2xl: 3rem;       /* 48px */
+  --space-3xl: 4rem;       /* 64px */
+  --space-4xl: 6rem;       /* 96px */
+  --space-5xl: 8rem;       /* 128px */
+  --space-6xl: 12rem;      /* 192px */
+
+  /* Border radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+
+/* ===== COLOR PALETTES ===== */
+
+/* PALETTE: WARM - For salons, cafes, restaurants, spas */
+[data-palette="warm"], :root:not([data-palette]) {
+  /* Primary - Terracotta */
+  --color-primary: #D4744C;
+  --color-primary-light: #E89B78;
+  --color-primary-dark: #B85A35;
+
+  /* Accent - Warm Mustard */
+  --color-accent: #E8A040;
+  --color-accent-light: #F2B96D;
+  --color-accent-dark: #CC8726;
+
+  /* Neutrals - Warm greys and creams */
+  --color-bg: #FAF7F4;
+  --color-bg-alt: #F0EBE6;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #E6DED5;
+
+  /* Text */
+  --color-text: #2C1810;
+  --color-text-muted: #6B5548;
+  --color-text-light: #9B8579;
+
+  /* Borders */
+  --color-border: #D4C8BE;
+  --color-border-dark: #B8AA9F;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #D4744C 0%, #E8A040 100%);
+  --gradient-bg: linear-gradient(180deg, #FAF7F4 0%, #F0EBE6 100%);
+}
+
+/* PALETTE: PROFESSIONAL - For trades, clinics, legal, consulting */
+[data-palette="professional"] {
+  /* Primary - Deep Teal */
+  --color-primary: #1A5F5F;
+  --color-primary-light: #2A7F7F;
+  --color-primary-dark: #0F4545;
+
+  /* Accent - Copper */
+  --color-accent: #B87850;
+  --color-accent-light: #D49470;
+  --color-accent-dark: #9A5F38;
+
+  /* Neutrals - Cool greys */
+  --color-bg: #F8F9FA;
+  --color-bg-alt: #E9ECEF;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #DEE2E6;
+
+  /* Text */
+  --color-text: #1A2329;
+  --color-text-muted: #495057;
+  --color-text-light: #6C757D;
+
+  /* Borders */
+  --color-border: #CED4DA;
+  --color-border-dark: #ADB5BD;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #1A5F5F 0%, #2A7F7F 100%);
+  --gradient-bg: linear-gradient(180deg, #F8F9FA 0%, #E9ECEF 100%);
+}
+
+/* PALETTE: BOLD - For pubs, creative agencies, gyms, entertainment */
+[data-palette="bold"] {
+  /* Primary - Electric Blue */
+  --color-primary: #2563EB;
+  --color-primary-light: #3B82F6;
+  --color-primary-dark: #1D4ED8;
+
+  /* Accent - Vibrant Orange */
+  --color-accent: #F97316;
+  --color-accent-light: #FB923C;
+  --color-accent-dark: #EA580C;
+
+  /* Neutrals - Sharp contrast blacks and whites */
+  --color-bg: #FAFAFA;
+  --color-bg-alt: #F5F5F5;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #E5E5E5;
+
+  /* Text */
+  --color-text: #0A0A0A;
+  --color-text-muted: #525252;
+  --color-text-light: #737373;
+
+  /* Borders */
+  --color-border: #D4D4D4;
+  --color-border-dark: #A3A3A3;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #2563EB 0%, #F97316 100%);
+  --gradient-bg: linear-gradient(180deg, #FAFAFA 0%, #F5F5F5 100%);
+}
+
+/* ===== BASE STYLES ===== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: var(--weight-normal);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* ===== TYPOGRAPHY UTILITIES ===== */
+
+.heading-display {
+  font-family: var(--font-display);
+  font-weight: var(--weight-black);
+  font-size: var(--text-6xl);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.heading-1 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-5xl);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.heading-2 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-4xl);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+.heading-3 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-3xl);
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+.heading-4 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-medium);
+  font-size: var(--text-2xl);
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.body-large {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-normal);
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+.body-base {
+  font-size: var(--text-base);
+  font-weight: var(--weight-normal);
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.body-small {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-normal);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.text-light {
+  font-weight: var(--weight-thin);
+}
+
+.text-emphasis {
+  font-weight: var(--weight-black);
+}
+
+/* ===== RESPONSIVE TYPOGRAPHY ===== */
+
+@media (max-width: 768px) {
+  .heading-display {
+    font-size: var(--text-4xl);
+  }
+
+  .heading-1 {
+    font-size: var(--text-3xl);
+  }
+
+  .heading-2 {
+    font-size: var(--text-2xl);
+  }
+
+  .heading-3 {
+    font-size: var(--text-xl);
+  }
+}
+
+/* ===== ANIMATION UTILITIES ===== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.stagger-1 {
+  animation-delay: 0.1s;
+}
+
+.stagger-2 {
+  animation-delay: 0.2s;
+}
+
+.stagger-3 {
+  animation-delay: 0.3s;
+}
+
+.stagger-4 {
+  animation-delay: 0.4s;
+}
+
+/* ===== BUTTON STYLES ===== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md) var(--space-xl);
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-accent {
+  background: var(--color-accent);
+  color: white;
+}
+
+.btn-accent:hover {
+  background: var(--color-accent-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+
+.btn-outline:hover {
+  background: var(--color-primary);
+  color: white;
+}

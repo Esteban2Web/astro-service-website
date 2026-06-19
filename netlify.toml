@@ -1,0 +1,25 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Enable Netlify Forms
+[build.environment]
+  NODE_VERSION = "20"
+
+# Redirects for SPA routing (if needed)
+[[redirects]]
+  from = "/admin/*"
+  to = "/admin/index.html"
+  status = 200
+
+# Enable Git Gateway for CMS authentication
+[[plugins]]
+  package = "netlify-plugin-submit-sitemap"
+
+  [plugins.inputs]
+    baseUrl = "https://your-business.netlify.app"
+    sitemapPath = "/sitemap-index.xml"
+    providers = [
+      "google",
+      "bing"
+    ]

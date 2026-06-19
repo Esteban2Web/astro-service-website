@@ -1,0 +1,128 @@
+---
+import { getEntry } from 'astro:content';
+const site = await getEntry('site', 'settings');
+---
+
+<section class="relative min-h-[90vh] flex items-center overflow-hidden">
+  <!-- Asymmetric background with layered gradients -->
+  <div class="absolute inset-0 -z-10">
+    <!-- Primary gradient layer -->
+    <div class="absolute inset-0 bg-gradient-to-br from-[var(--color-bg)] via-[var(--color-bg-alt)] to-[var(--color-primary)]/10"></div>
+
+    <!-- Accent shape - positioned asymmetrically -->
+    <div class="absolute -right-48 top-0 w-[600px] h-[600px] rounded-full bg-[var(--color-accent)]/10 blur-3xl"></div>
+
+    <!-- Secondary accent shape -->
+    <div class="absolute -left-24 bottom-0 w-[400px] h-[400px] rounded-full bg-[var(--color-primary)]/15 blur-3xl"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <!-- Left column - asymmetric content placement -->
+      <div class="lg:col-span-7 space-y-8 opacity-0 animate-fade-in-up">
+        <!-- Eyebrow text -->
+        <div class="inline-block">
+          <span class="text-[var(--color-primary)] font-[var(--font-display)] font-[var(--weight-semibold)] text-sm uppercase tracking-wider">
+            Welcome to
+          </span>
+        </div>
+
+        <!-- Main heading with extreme weight contrast -->
+        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-[var(--font-display)] leading-[0.95] tracking-tight">
+          <span class="block font-[var(--weight-thin)] text-[var(--color-text-muted)]">
+            {site.data.businessName.split(' ')[0]}
+          </span>
+          <span class="block font-[var(--weight-black)] text-[var(--color-text)] mt-2">
+            {site.data.businessName.split(' ').slice(1).join(' ')}
+          </span>
+        </h1>
+
+        <!-- Tagline with large type -->
+        <p class="text-2xl sm:text-3xl font-[var(--font-body)] font-[var(--weight-thin)] text-[var(--color-text-muted)] max-w-2xl opacity-0 animate-fade-in-up stagger-1">
+          {site.data.tagline}
+        </p>
+
+        <!-- CTA buttons with stagger animation -->
+        <div class="flex flex-col sm:flex-row gap-4 pt-4 opacity-0 animate-fade-in-up stagger-2">
+          <a href="/services" class="btn btn-primary text-lg px-8 py-4 group">
+            View Services
+            <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+            </svg>
+          </a>
+          <a href="/contact" class="btn btn-outline text-lg px-8 py-4">
+            Get in Touch
+          </a>
+        </div>
+
+        <!-- Contact info badges -->
+        <div class="flex flex-wrap gap-6 pt-8 opacity-0 animate-fade-in-up stagger-3">
+          <a href={`tel:${site.data.phone}`} class="flex items-center gap-3 group">
+            <div class="w-12 h-12 rounded-full bg-[var(--color-primary)]/10 flex items-center justify-center group-hover:bg-[var(--color-primary)] transition-colors">
+              <svg class="w-5 h-5 text-[var(--color-primary)] group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs text-[var(--color-text-muted)] font-[var(--font-display)]">Call us</p>
+              <p class="font-[var(--font-display)] font-[var(--weight-semibold)] text-[var(--color-text)]">{site.data.phone}</p>
+            </div>
+          </a>
+
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-[var(--color-accent)]/10 flex items-center justify-center">
+              <svg class="w-5 h-5 text-[var(--color-accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs text-[var(--color-text-muted)] font-[var(--font-display)]">Opening hours</p>
+              <p class="font-[var(--font-display)] font-[var(--weight-semibold)] text-[var(--color-text)]">{site.data.hours.monday}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column - asymmetric image placement -->
+      <div class="lg:col-span-5 relative opacity-0 animate-fade-in-up stagger-2">
+        <!-- Decorative card with subtle shadow -->
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl transform lg:translate-y-12">
+          <div class="aspect-[4/5] bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-accent)]">
+            <img
+              src="https://placehold.co/800x1000/D4744C/FFFFFF/png?text=Your+Business"
+              alt={site.data.businessName}
+              class="w-full h-full object-cover mix-blend-overlay opacity-40"
+            />
+          </div>
+
+          <!-- Floating badge -->
+          <div class="absolute bottom-8 left-8 bg-white rounded-2xl shadow-xl p-6 max-w-[200px]">
+            <div class="flex items-center gap-3 mb-2">
+              <svg class="w-6 h-6 text-[var(--color-accent)]" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <div class="flex gap-1">
+                <span class="text-2xl font-[var(--weight-black)] font-[var(--font-display)] text-[var(--color-text)]">5.0</span>
+                <span class="text-sm text-[var(--color-text-muted)] self-end mb-1">/5</span>
+              </div>
+            </div>
+            <p class="text-xs text-[var(--color-text-muted)] font-[var(--font-display)]">From 127+ reviews</p>
+          </div>
+        </div>
+
+        <!-- Decorative element -->
+        <div class="absolute -z-10 -right-8 -bottom-8 w-64 h-64 rounded-full border-2 border-[var(--color-border)] opacity-30"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-12 left-1/2 -translate-x-1/2 opacity-0 animate-fade-in stagger-4">
+    <div class="flex flex-col items-center gap-2 text-[var(--color-text-muted)]">
+      <span class="text-xs font-[var(--font-display)] uppercase tracking-wider">Scroll</span>
+      <svg class="w-6 h-6 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+      </svg>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,104 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# Local development
+local_backend: true
+
+# Media files (images, etc.)
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+# Site settings
+site_url: https://your-business.netlify.app
+display_url: https://your-business.netlify.app
+logo_url: https://your-business.netlify.app/logo.png
+
+# Collections
+collections:
+  # Site-wide settings (singleton)
+  - name: "site"
+    label: "Site Settings"
+    files:
+      - label: "Business Information"
+        name: "settings"
+        file: "src/content/site/settings.json"
+        fields:
+          - { label: "Business Name", name: "businessName", widget: "string" }
+          - { label: "Tagline", name: "tagline", widget: "string" }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Phone", name: "phone", widget: "string", hint: "Format: +44 20 1234 5678" }
+          - { label: "Email", name: "email", widget: "string" }
+
+          - label: "Address"
+            name: "address"
+            widget: "object"
+            fields:
+              - { label: "Street", name: "street", widget: "string" }
+              - { label: "City", name: "city", widget: "string" }
+              - { label: "Postcode", name: "postcode", widget: "string" }
+              - { label: "Country", name: "country", widget: "string", default: "United Kingdom" }
+
+          - label: "Opening Hours"
+            name: "hours"
+            widget: "object"
+            fields:
+              - { label: "Monday", name: "monday", widget: "string" }
+              - { label: "Tuesday", name: "tuesday", widget: "string" }
+              - { label: "Wednesday", name: "wednesday", widget: "string" }
+              - { label: "Thursday", name: "thursday", widget: "string" }
+              - { label: "Friday", name: "friday", widget: "string" }
+              - { label: "Saturday", name: "saturday", widget: "string" }
+              - { label: "Sunday", name: "sunday", widget: "string" }
+
+          - label: "Social Media"
+            name: "social"
+            widget: "object"
+            fields:
+              - { label: "Facebook URL", name: "facebook", widget: "string", required: false }
+              - { label: "Instagram URL", name: "instagram", widget: "string", required: false }
+              - { label: "Twitter URL", name: "twitter", widget: "string", required: false }
+              - { label: "LinkedIn URL", name: "linkedin", widget: "string", required: false }
+
+          - label: "Color Palette"
+            name: "palette"
+            widget: "select"
+            options:
+              - { label: "Warm (Salons, Cafes, Restaurants)", value: "warm" }
+              - { label: "Professional (Trades, Clinics, Legal)", value: "professional" }
+              - { label: "Bold (Pubs, Creative, Gyms)", value: "bold" }
+            default: "warm"
+
+  # Services collection
+  - name: "services"
+    label: "Services"
+    folder: "src/content/services"
+    create: true
+    slug: "{{slug}}"
+    extension: "json"
+    format: "json"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Price", name: "price", widget: "string", required: false, hint: "e.g., 'From £50'" }
+      - { label: "Duration", name: "duration", widget: "string", required: false, hint: "e.g., '60 minutes'" }
+      - { label: "Image URL", name: "image", widget: "string", required: false, hint: "URL to service image" }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false }
+      - { label: "Display Order", name: "order", widget: "number", default: 0, value_type: "int" }
+
+  # Testimonials collection
+  - name: "testimonials"
+    label: "Testimonials"
+    folder: "src/content/testimonials"
+    create: true
+    slug: "{{slug}}"
+    extension: "json"
+    format: "json"
+    fields:
+      - { label: "Customer Name", name: "name", widget: "string" }
+      - { label: "Role/Description", name: "role", widget: "string", required: false, hint: "e.g., 'Regular Customer'" }
+      - { label: "Testimonial", name: "content", widget: "text" }
+      - { label: "Rating", name: "rating", widget: "number", default: 5, value_type: "int", min: 1, max: 5 }
+      - { label: "Customer Image URL", name: "image", widget: "string", required: false }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false }
+      - { label: "Date", name: "date", widget: "date", format: "YYYY-MM-DD" }

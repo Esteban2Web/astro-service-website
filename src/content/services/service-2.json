@@ -1,0 +1,9 @@
+{
+  "title": "Standard Service",
+  "description": "High-quality service delivered efficiently with professional care and expertise.",
+  "price": "From £35",
+  "duration": "45 minutes",
+  "image": "https://placehold.co/800x600/E8A040/FFFFFF/png?text=Standard+Service",
+  "featured": true,
+  "order": 2
+}

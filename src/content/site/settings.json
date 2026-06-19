@@ -1,0 +1,28 @@
+{
+  "businessName": "Your Business Name",
+  "tagline": "Exceptional service, delivered with care",
+  "description": "We provide high-quality services to our local community with expertise and attention to detail.",
+  "phone": "+44 20 1234 5678",
+  "email": "hello@yourbusiness.co.uk",
+  "address": {
+    "street": "123 High Street",
+    "city": "London",
+    "postcode": "SW1A 1AA",
+    "country": "United Kingdom"
+  },
+  "hours": {
+    "monday": "9:00 AM - 5:00 PM",
+    "tuesday": "9:00 AM - 5:00 PM",
+    "wednesday": "9:00 AM - 5:00 PM",
+    "thursday": "9:00 AM - 5:00 PM",
+    "friday": "9:00 AM - 5:00 PM",
+    "saturday": "10:00 AM - 2:00 PM",
+    "sunday": "Closed"
+  },
+  "social": {
+    "facebook": "https://facebook.com/yourbusiness",
+    "instagram": "https://instagram.com/yourbusiness",
+    "twitter": "https://twitter.com/yourbusiness"
+  },
+  "palette": "warm"
+}

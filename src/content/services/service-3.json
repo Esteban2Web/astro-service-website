@@ -1,0 +1,9 @@
+{
+  "title": "Express Service",
+  "description": "Quick and efficient service when you're short on time, without compromising on quality.",
+  "price": "From £25",
+  "duration": "30 minutes",
+  "image": "https://placehold.co/800x600/B85A35/FFFFFF/png?text=Express+Service",
+  "featured": false,
+  "order": 3
+}

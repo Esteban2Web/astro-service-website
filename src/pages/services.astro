@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const services = await getCollection('services');
+const sortedServices = services.sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Services">
+  {/* Hero section */}
+  <section class="py-24 bg-gradient-to-br from-[var(--color-bg)] to-[var(--color-bg-alt)] relative overflow-hidden">
+    <div class="absolute -right-24 top-0 w-96 h-96 bg-[var(--color-accent)]/10 rounded-full blur-3xl"></div>
+    <div class="absolute -left-24 bottom-0 w-96 h-96 bg-[var(--color-primary)]/10 rounded-full blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="max-w-3xl">
+        <span class="text-[var(--color-primary)] font-[var(--font-display)] font-[var(--weight-semibold)] text-sm uppercase tracking-wider">
+          Our Services
+        </span>
+        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-[var(--font-display)] font-[var(--weight-black)] mt-4 text-[var(--color-text)] leading-tight">
+          Professional services
+          <span class="block text-[var(--color-primary)] mt-2">tailored for you</span>
+        </h1>
+        <p class="text-xl text-[var(--color-text-muted)] mt-6 font-[var(--font-body)] font-[var(--weight-light)]">
+          Explore our comprehensive range of services designed to meet your specific needs with exceptional quality and care.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* Services grid */}
+  <section class="py-24 bg-[var(--color-surface)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {sortedServices.map((service, index) => (
+          <div
+            class="group relative bg-[var(--color-bg)] rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-300 hover:-translate-y-2"
+            style={`animation-delay: ${index * 0.1}s`}
+          >
+            {/* Image with gradient overlay */}
+            {service.data.image && (
+              <div class="aspect-[4/3] overflow-hidden relative">
+                <img
+                  src={service.data.image}
+                  alt={service.data.title}
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[var(--color-text)]/60 to-transparent"></div>
+
+                {/* Price badge */}
+                {service.data.price && (
+                  <div class="absolute top-4 right-4 bg-white rounded-full px-4 py-2 shadow-lg">
+                    <span class="text-[var(--color-primary)] font-[var(--font-display)] font-[var(--weight-bold)]">
+                      {service.data.price}
+                    </span>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Content */}
+            <div class="p-8">
+              <h3 class="text-2xl font-[var(--font-display)] font-[var(--weight-bold)] text-[var(--color-text)] mb-3 group-hover:text-[var(--color-primary)] transition-colors">
+                {service.data.title}
+              </h3>
+
+              <p class="text-[var(--color-text-muted)] mb-4 font-[var(--font-body)]">
+                {service.data.description}
+              </p>
+
+              {/* Duration */}
+              {service.data.duration && (
+                <div class="flex items-center gap-2 text-sm text-[var(--color-text-light)] mb-4">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                  </svg>
+                  <span class="font-[var(--font-display)]">{service.data.duration}</span>
+                </div>
+              )}
+
+              {/* Book button */}
+              <a href="/contact" class="btn btn-primary w-full mt-4 inline-flex items-center justify-center gap-2">
+                Book Now
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                </svg>
+              </a>
+            </div>
+
+            {/* Accent border on hover */}
+            <div class="absolute inset-0 border-2 border-[var(--color-primary)] rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+          </div>
+        ))}
+      </div>
+
+      {/* CTA section */}
+      <div class="mt-24 text-center bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-accent)] rounded-3xl p-12 shadow-2xl">
+        <h2 class="text-3xl sm:text-4xl font-[var(--font-display)] font-[var(--weight-black)] text-white mb-4">
+          Can't find what you're looking for?
+        </h2>
+        <p class="text-xl text-white/90 mb-8 font-[var(--font-body)]">
+          Get in touch and we'll create a custom solution for you.
+        </p>
+        <a href="/contact" class="btn bg-white text-[var(--color-primary)] hover:bg-white/90 text-lg px-8 py-4 inline-flex items-center gap-2">
+          Contact Us
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

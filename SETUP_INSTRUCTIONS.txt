@@ -1,0 +1,204 @@
+╔═══════════════════════════════════════════════════════════════════╗
+║  UK BUSINESS WEBSITE TEMPLATE - SETUP INSTRUCTIONS FOR CLAUDE     ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+INSTRUCTIONS FOR CLAUDE:
+
+When a user asks you to set up a new UK business website using this template,
+follow these steps:
+
+STEP 1: ASK THE USER FOR INFORMATION
+──────────────────────────────────────────────────────────────────────
+Ask the user these questions:
+
+1. What is the business name? (e.g., "Bella's Salon", "The Crown Pub")
+
+2. What type of business is this?
+   Choose from: salon, cafe, restaurant, spa, pub, trade, clinic, legal,
+   consulting, gym, creative
+
+3. What is the phone number? (UK format, e.g., "+44 20 7123 4567")
+
+4. What is the email address? (e.g., "hello@business.co.uk")
+
+5. What is the street address? (e.g., "123 High Street")
+
+6. What is the city? (e.g., "London", "Manchester", "Edinburgh")
+
+7. What is the postcode? (e.g., "SW1A 1AA")
+
+8. Which color palette?
+   - warm: For salons, cafes, restaurants, spas (terracotta & mustard)
+   - professional: For trades, clinics, legal (teal & copper)
+   - bold: For pubs, creative agencies, gyms (blue & orange)
+
+9. Should this be a public or private repository?
+   - Default: public
+
+STEP 2: VERIFY THE INFORMATION
+──────────────────────────────────────────────────────────────────────
+Show the user what you're about to create:
+
+Business Configuration:
+- Repository: [slug-version-of-name]
+- Business Name: [name]
+- Type: [type]
+- Phone: [phone]
+- Email: [email]
+- Address: [street], [city], [postcode]
+- Color Palette: [palette]
+- Visibility: [public/private]
+
+Ask: "Does this look correct? (yes/no)"
+
+If no, ask which field to change and repeat.
+
+STEP 3: CREATE THE PROJECT
+──────────────────────────────────────────────────────────────────────
+Once confirmed, execute these commands:
+
+1. Create GitHub repository from template:
+   gh repo create [repo-name] --template insidejob/local-business-template --[public/private] --clone
+
+2. Navigate into the project:
+   cd [repo-name]
+
+3. Run the initialization script:
+   ./init.sh "[Business Name]" "[type]" "[phone]" "[email]" "[street]" "[city]" "[postcode]" "[palette]"
+
+4. Install dependencies:
+   npm install
+
+5. Test the build:
+   npm run build
+
+6. Commit the customized template:
+   git add .
+   git commit -m "feat: initialize site for [Business Name]"
+   git push
+
+STEP 4: DEPLOY TO NETLIFY
+──────────────────────────────────────────────────────────────────────
+Guide the user through Netlify deployment:
+
+1. Go to https://app.netlify.com/start
+2. Connect your GitHub repository
+3. Configure build settings:
+   - Build command: npm run build
+   - Publish directory: dist
+4. Click "Deploy site"
+5. Once deployed, enable Netlify Identity:
+   - Go to Site settings → Identity
+   - Click "Enable Identity"
+   - Go to Identity → Registration → Set to "Invite only"
+   - Enable Git Gateway
+6. Access the CMS at: https://[your-site].netlify.app/admin
+
+STEP 5: REPORT RESULTS
+──────────────────────────────────────────────────────────────────────
+After completion, show the user:
+
+1. Success confirmation with repository URL
+2. Local development URL: http://localhost:4321
+3. Instructions to run: npm run dev
+4. Netlify deployment steps (from Step 4)
+5. CMS access: https://[site].netlify.app/admin (after deployment)
+6. Next steps:
+   - Run npm run dev to preview locally
+   - Deploy to Netlify following the steps above
+   - Access CMS to edit content
+   - Customize services in src/content/services/
+   - Customize testimonials in src/content/testimonials/
+   - Adjust design tokens in src/styles/design-tokens.css
+
+═══════════════════════════════════════════════════════════════════
+
+IMPORTANT NOTES:
+
+- Always ask for confirmation before creating anything
+- If any command fails, explain the error and suggest fixes
+- If gh CLI is not authenticated, guide user to run: gh auth login
+- The init.sh script will automatically:
+  * Update site settings with business information
+  * Generate appropriate tagline based on business type
+  * Configure color palette
+  * Update README and package.json
+  * Clean up template documentation
+- Repository name will be auto-generated as lowercase slug
+  Example: "Bella's Salon" → bella-s-salon
+
+═══════════════════════════════════════════════════════════════════
+
+EXAMPLE INTERACTION:
+
+User: "Set up a new website for my salon"
+You: "I'll help you create a new website from the UK business template. Let me gather some information.
+
+What is the business name?"
+
+User: "Bella's Salon"
+You: "Great! What type of business is this? Choose from: salon, cafe, restaurant, spa, pub, trade, clinic, legal, consulting, gym, creative"
+
+User: "salon"
+You: "Perfect. What is the phone number? (UK format, e.g., '+44 20 7123 4567')"
+
+User: "+44 20 7891 2345"
+You: "And the email address?"
+
+User: "hello@bellassalon.co.uk"
+You: "What is the street address?"
+
+User: "42 Kings Road"
+You: "Which city?"
+
+User: "London"
+You: "And the postcode?"
+
+User: "SW3 4UT"
+You: "Which color palette would you like?
+- warm: Terracotta & mustard (perfect for salons)
+- professional: Teal & copper
+- bold: Blue & orange"
+
+User: "warm"
+You: "Should this be a public or private repository?"
+
+User: "public"
+You: "Here's what I'll create:
+
+Business Configuration:
+- Repository: bellas-salon
+- Business Name: Bella's Salon
+- Type: salon
+- Phone: +44 20 7891 2345
+- Email: hello@bellassalon.co.uk
+- Address: 42 Kings Road, London, SW3 4UT
+- Color Palette: warm (terracotta & mustard)
+- Visibility: public
+
+Tagline: 'Exceptional beauty services, delivered with care'
+
+Does this look correct?"
+
+User: "yes"
+You: [Execute the commands and show results]
+
+═══════════════════════════════════════════════════════════════════
+
+DESIGN FEATURES:
+
+This template includes:
+- ✨ Distinctive design with Space Grotesk & DM Sans fonts
+- 🎨 3 cohesive color palettes (NO purple gradients!)
+- 📱 Mobile-first responsive design
+- 🎭 Asymmetric layouts with bold typography
+- 💫 Subtle animations and hover effects
+- 📝 Sveltia CMS for client content editing
+- 📮 Netlify Forms for contact form
+- 🚀 Static site generation with Astro
+
+The client can edit ALL content via the /admin interface after deployment!
+
+═══════════════════════════════════════════════════════════════════
+
+That's it! Simple, interactive, and professional.

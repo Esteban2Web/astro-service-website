@@ -1,0 +1,9 @@
+{
+  "title": "Premium Service",
+  "description": "Our most popular service, tailored to meet your specific needs with exceptional attention to detail.",
+  "price": "From £50",
+  "duration": "60 minutes",
+  "image": "https://placehold.co/800x600/D4744C/FFFFFF/png?text=Premium+Service",
+  "featured": true,
+  "order": 1
+}
